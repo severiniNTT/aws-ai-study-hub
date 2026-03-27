@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIAE Dev Forge — Engineering Intelligence for SIAE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f2f2f2;
+      --bg-dark: #0d0d0d;
+      --bg-card: #e8e8e8;
+      --text: #0d0d0d;
+      --text-muted: #666;
+      --text-light: #999;
+      --accent: #1a1a1a;
+      --border: rgba(0,0,0,0.08);
+      --border-dark: rgba(0,0,0,0.2);
+      --red: #c0392b;
+      --amber: #d4771a;
+      --green: #1a7a4a;
+      --blue: #1a3d7a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 1.5;
+      overscroll-behavior: none;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--bg);
+      background: var(--text);
+      padding: 0.5rem 1.25rem;
+      border-radius: 2px;
+      transition: opacity 0.2s;
+    }
+
+    .nav-cta:hover { opacity: 0.8; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 2.5rem 5rem;
+      padding-top: 6rem;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-eyebrow p {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      max-width: 280px;
+      line-height: 1.5;
+    }
+
+    .hero-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border-dark);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+    }
+
+    .hero-headline {
+      font-size: clamp(3.5rem, 10vw, 10rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      max-width: 100%;
+    }
+
+    .hero-headline em {
+      font-style: normal;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      font-size: clamp(1rem, 2vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: var(--bg);
+      background: var(--bg-dark);
+      padding: 0.2em 0.5em;
+      border-radius: 4px;
+      vertical-align: middle;
+      position: relative;
+      top: -0.1em;
+    }
+
+    .hero-scroll {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .hero-scroll span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .hero-stat {
+      text-align: right;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-stat small {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 1rem 0;
+      background: var(--bg-dark);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 28s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+      flex-shrink: 0;
+    }
+
+    .marquee-dot {
+      color: #444;
+      margin: 0 0.5rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 7rem 2.5rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--text-muted);
+    }
+
+    .section-headline {
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    /* ── INTRO / ABOUT ── */
+    #about {
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-right p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-right p:last-child { margin-bottom: 0; }
+
+    .about-right strong { color: var(--text); font-weight: 700; }
+
+    /* ── PHILOSOPHY ── */
+    #philosophy {
+      background: var(--bg-dark);
+      color: #f2f2f2;
+      border-top: none;
+    }
+
+    #philosophy .section-label { color: #666; }
+    #philosophy .section-label::before { background: #666; }
+    #philosophy .section-headline { color: #f2f2f2; }
+
+    .philosophy-quote {
+      font-size: clamp(1.5rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #f2f2f2;
+      max-width: 900px;
+      margin-bottom: 3rem;
+    }
+
+    .philosophy-quote em {
+      font-style: normal;
+      color: #888;
+      text-decoration: line-through;
+    }
+
+    .iron-laws {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: #222;
+      border: 1px solid #222;
+      margin-top: 4rem;
+    }
+
+    .iron-law {
+      background: #111;
+      padding: 2rem;
+    }
+
+    .iron-law-number {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #444;
+      margin-bottom: 1rem;
+    }
+
+    .iron-law-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #f2f2f2;
+      margin-bottom: 0.5rem;
+    }
+
+    .iron-law-body {
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: #888;
+    }
+
+    /* ── PHASES ── */
+    #phases { border-top: 1px solid var(--border-dark); }
+
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border-dark);
+      border: 1px solid var(--border-dark);
+      margin-top: 4rem;
+    }
+
+    .phases-grid .phase-card:nth-child(7) {
+      grid-column: span 2;
+    }
+
+    .phase-card {
+      background: var(--bg);
+      padding: 2.5rem;
+      transition: background 0.2s;
+    }
+
+    .phase-card:hover { background: #e0e0e0; }
+
+    .phase-number {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .phase-name {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
+
+    .phase-subtitle {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .phase-desc {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .skill-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      background: rgba(0,0,0,0.06);
+      border: 1px solid var(--border-dark);
+      border-radius: 2px;
+      color: var(--text-muted);
+    }
+
+    .skill-tag.rigid {
+      background: rgba(192,57,43,0.08);
+      border-color: rgba(192,57,43,0.2);
+      color: var(--red);
+    }
+
+    /* ── SKILLS DEEP DIVE ── */
+    #skills {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .skills-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: start;
+      margin-bottom: 5rem;
+    }
+
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+    }
+
+    .skills-table th {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-dark);
+      text-align: left;
+    }
+
+    .skills-table td {
+      font-size: 0.82rem;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .skills-table tr:hover td { background: rgba(0,0,0,0.02); }
+
+    .skill-name {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .badge-rigid { background: rgba(192,57,43,0.1); color: var(--red); }
+    .badge-flexible { background: rgba(26,122,74,0.1); color: var(--green); }
+    .badge-gate { background: rgba(192,57,43,0.15); color: var(--red); border: 1px solid rgba(192,57,43,0.3); }
+
+    /* ── AGENTS ── */
+    #agents { border-top: 1px solid var(--border-dark); }
+
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border-dark);
+      border: 1px solid var(--border-dark);
+      margin-top: 4rem;
+    }
+
+    .agent-card {
+      background: var(--bg);
+      padding: 3rem;
+    }
+
+    .agent-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-dark);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .agent-icon svg { width: 24px; height: 24px; stroke: #f2f2f2; fill: none; stroke-width: 1.5; }
+
+    .agent-name {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .agent-tagline {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .agent-desc {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .agent-points {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .agent-points li {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      padding: 0.6rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .agent-points li::before {
+      content: '→';
+      color: var(--text-light);
+      flex-shrink: 0;
+    }
+
+    /* ── RISK SYSTEM ── */
+    #risk {
+      background: var(--bg-dark);
+      color: #f2f2f2;
+    }
+
+    #risk .section-label { color: #555; }
+    #risk .section-label::before { background: #555; }
+    #risk .section-headline { color: #f2f2f2; }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: #222;
+      border: 1px solid #222;
+      margin-top: 4rem;
+    }
+
+    .risk-card {
+      background: #111;
+      padding: 2.5rem;
+    }
+
+    .risk-level {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .risk-name {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .risk-name.safe { color: #4caf50; }
+    .risk-name.medium { color: #ff9800; }
+    .risk-name.high { color: #f44336; }
+    .risk-name.critical { color: #e91e63; }
+
+    .risk-example {
+      font-size: 0.8rem;
+      color: #888;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .risk-meta {
+      font-size: 0.7rem;
+      color: #555;
+      letter-spacing: 0.05em;
+    }
+
+    .risk-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .risk-tag {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.05);
+      color: #666;
+    }
+
+    /* ── HOOKS ── */
+    #hooks { border-top: 1px solid var(--border-dark); }
+
+    .hooks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border-dark);
+      border: 1px solid var(--border-dark);
+      margin-top: 4rem;
+    }
+
+    .hook-card {
+      background: var(--bg);
+      padding: 3rem;
+    }
+
+    .hook-trigger {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    .hook-name {
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hook-desc {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .hook-steps {
+      list-style: none;
+      margin-top: 1.5rem;
+      counter-reset: hook-step;
+    }
+
+    .hook-steps li {
+      counter-increment: hook-step;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      padding: 0.6rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .hook-steps li::before {
+      content: counter(hook-step, decimal-leading-zero);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-light);
+      flex-shrink: 0;
+      padding-top: 0.05rem;
+    }
+
+    /* ── SDLC FLOW ── */
+    #flow {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-dark);
+      overflow: hidden;
+    }
+
+    .flow-track {
+      display: flex;
+      align-items: stretch;
+      margin-top: 4rem;
+      overflow-x: auto;
+      gap: 0;
+      border: 1px solid var(--border-dark);
+    }
+
+    .flow-step {
+      flex: 1;
+      min-width: 140px;
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--border-dark);
+      position: relative;
+    }
+
+    .flow-step:last-child { border-right: none; }
+
+    .flow-step-num {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--text-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .flow-step-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .flow-step-count {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .flow-arrow {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      background: var(--bg-dark);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      z-index: 2;
+    }
+
+    /* ── STACK ── */
+    #stack { border-top: 1px solid var(--border-dark); }
+    #ecosystem { border-top: 1px solid var(--border-dark); background: var(--bg-card); }
+
+    /* 5 pattern: una riga orizzontale con numeri grandi */
+    .patterns-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--border-dark);
+      border: 1px solid var(--border-dark);
+      margin-top: 4rem;
+    }
+
+    .pattern-card {
+      background: var(--bg);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: background 0.2s;
+    }
+
+    .pattern-card:hover { background: #e0e0e0; }
+
+    .pattern-num {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: rgba(0,0,0,0.08);
+      line-height: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .pattern-domain {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .pattern-name {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .pattern-divider {
+      height: 1px;
+      background: var(--border-dark);
+      margin-bottom: 1rem;
+    }
+
+    .pattern-libs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .pattern-libs li {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      padding-left: 0.8rem;
+      position: relative;
+    }
+
+    .pattern-libs li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--text-light);
+    }
+
+    .pattern-adr {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Ecosistema: griglia a 4 colonne per categoria */
+    .ecosystem-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border-dark);
+      margin-top: 4rem;
+    }
+
+    .eco-group {
+      border-right: 1px solid var(--border-dark);
+      padding: 0;
+    }
+
+    .eco-group:last-child { border-right: none; }
+
+    .eco-group-header {
+      padding: 1.25rem 1.75rem;
+      background: rgba(0,0,0,0.03);
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .eco-item {
+      padding: 1.5rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eco-item:last-child { border-bottom: none; }
+
+    .eco-item-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .eco-item-detail {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .eco-item-tag {
+      display: inline-block;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      background: rgba(0,0,0,0.05);
+      border-radius: 2px;
+      color: var(--text-light);
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .patterns-row { grid-template-columns: 1fr 1fr; }
+      .ecosystem-cols { grid-template-columns: 1fr 1fr; }
+      .eco-group { border-right: none; border-bottom: 1px solid var(--border-dark); }
+    }
+
+    @media (max-width: 600px) {
+      .patterns-row { grid-template-columns: 1fr; }
+      .ecosystem-cols { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-dark);
+      color: #888;
+      padding: 5rem 2.5rem;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 5rem;
+    }
+
+    .footer-brand {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: #f2f2f2;
+      line-height: 0.9;
+    }
+
+    .footer-brand small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #555;
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 160px);
+      gap: 3rem;
+    }
+
+    .footer-col-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col a, .footer-col span {
+      display: block;
+      font-size: 0.8rem;
+      color: #666;
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: #f2f2f2; }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .footer-bottom p {
+      font-size: 0.72rem;
+      color: #444;
+    }
+
+    /* ── UTILITIES ── */
+    .container { max-width: 1400px; margin: 0 auto; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      #hero { padding: 6rem 1.25rem 4rem; }
+      section { padding: 5rem 1.25rem; }
+      .about-grid, .skills-intro-grid, .agents-grid, .hooks-grid,
+      .footer-top, .footer-cols { grid-template-columns: 1fr; gap: 3rem; }
+      .risk-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      footer { padding: 4rem 1.25rem; }
+      .phases-grid { grid-template-columns: 1fr 1fr; }
+      .phases-grid .phase-card:nth-child(7) { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">✦ SIAE Dev Forge</a>
+  <ul class="nav-links">
+    <li><a href="#about">Overview</a></li>
+    <li><a href="#phases">Fasi SDLC</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#agents">Agents</a></li>
+    <li><a href="#risk">Risk System</a></li>
+  </ul>
+  <a class="nav-cta" href="#phases">Esplora il forge</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+<h1 class="hero-headline">
+    IDEAS<br>
+    WORTH<br>
+    <em>SHIPPING<span class="hero-pill">Correctly</span></em>
+  </h1>
+  <div class="hero-scroll">
+    <span>↓ Scroll</span>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>30</strong>
+        <small>Skills</small>
+      </div>
+      <div class="hero-stat">
+        <strong>7</strong>
+        <small>Fasi SDLC</small>
+      </div>
+      <div class="hero-stat">
+        <strong>3</strong>
+        <small>Agents</small>
+      </div>
+      <div class="hero-stat">
+        <strong>4</strong>
+        <small>Risk Livelli</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">siae-brainstorming</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-tdd</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-git-workflow</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-verification</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-architecture</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-security</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-data-engineering</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-finops</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-subagent-development</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-codebase-map</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-debugging</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-automation</span><span class="marquee-dot">·</span>
+    <!-- duplicate for loop -->
+    <span class="marquee-item">siae-brainstorming</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-tdd</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-git-workflow</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-verification</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-architecture</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-security</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-data-engineering</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-finops</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-subagent-development</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-codebase-map</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-debugging</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">siae-automation</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">Chi siamo</div>
+      <h2 class="section-headline">Engineering<br>Intelligence<br>For SIAE</h2>
+    </div>
+    <div class="about-right">
+      <p>
+        <strong>SIAE Dev Forge</strong> è un sistema di skill e agenti AI progettato per orchestrare l'intero ciclo di vita dello sviluppo software all'interno di SIAE — Società Italiana degli Autori ed Editori. Il progetto nasce dall'osservazione che sviluppatori e sistemi AI tendono a tagliare i corner sotto pressione di velocità.
+      </p>
+      <p>
+        Il forge intercetta esattamente quei momenti di razionalizzazione — "è troppo semplice per un design", "lo capiamo durante il coding", "ho il design in testa" — e impone il <strong>percorso corretto</strong> attraverso gate, checklist e Iron Laws che non possono essere bypassate.
+      </p>
+      <p>
+        Con <strong>30 skill specializzate</strong>, <strong>3 agenti autonomi</strong> e un sistema di hook integrati in ogni evento del workflow, Dev Forge porta la disciplina di ingegneria enterprise direttamente nell'esperienza di sviluppo quotidiana dei team SIAE.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="section-label">Filosofia</div>
+  <p class="philosophy-quote">
+    "Ogni skill, hook e gate è progettato per intercettare i momenti in cui <em>la velocità diventa un alibi</em> e forzare il percorso corretto."
+  </p>
+  <p style="font-size:0.85rem;line-height:1.7;color:#888;max-width:600px;">
+    Il sistema applica sistematicamente un principio: Claude e il developer tendono a razionalizzare le scorciatoie sotto pressione. Dev Forge trasforma queste razionalizzazioni in gate obbligatori, design doc, test RED-GREEN-REFACTOR e pipeline di review strutturate.
+  </p>
+
+  <div class="iron-laws">
+    <div class="iron-law">
+      <div class="iron-law-number">Law 01</div>
+      <div class="iron-law-title">No Design, No Code</div>
+      <div class="iron-law-body">Nessuna implementazione senza design approvato. siae-brainstorming è il gate d'ingresso obbligatorio per ogni feature.</div>
+    </div>
+    <div class="iron-law">
+      <div class="iron-law-number">Law 02</div>
+      <div class="iron-law-title">Red Before Green</div>
+      <div class="iron-law-body">Nessun codice di produzione senza test fallente prima. TDD non è opzionale — è l'Iron Law che governa tutta la fase di implementazione.</div>
+    </div>
+    <div class="iron-law">
+      <div class="iron-law-number">Law 03</div>
+      <div class="iron-law-title">No Tag, No Deploy</div>
+      <div class="iron-law-body">I tag semantici (COLLAUDO-*, CERTIFICAZIONE-*, PRODUZIONE-*) sono i trigger del CD. Senza tag non esiste deploy.</div>
+    </div>
+    <div class="iron-law">
+      <div class="iron-law-number">Law 04</div>
+      <div class="iron-law-title">No Feature Branch Directs</div>
+      <div class="iron-law-body">Nessun commit diretto su main. Il flusso unidirezionale feature → sviluppo → collaudo → certificazione → main non ammette shortcut.</div>
+    </div>
+    <div class="iron-law">
+      <div class="iron-law-number">Law 05</div>
+      <div class="iron-law-title">No Invented Cost Data</div>
+      <div class="iron-law-body">In FinOps, mai inventare dati di costo. Solo output di comandi reali da AWS CLI. L'anti-hallucination è una legge, non un suggerimento.</div>
+    </div>
+    <div class="iron-law">
+      <div class="iron-law-number">Law 06</div>
+      <div class="iron-law-title">Verify Before Declare</div>
+      <div class="iron-law-body">Cinque step prima di qualsiasi claim di "fatto": Identifica, Esegui, Leggi, Verifica, Dichiara. siae-verification è cross-cutting su ogni fase.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SDLC FLOW -->
+<section id="flow">
+  <div class="section-label">SDLC Pipeline</div>
+  <h2 class="section-headline">7 Fasi.<br>Nessuna opzionale.</h2>
+  <p class="section-body">Il Dev Forge copre ogni fase del ciclo di vita, dalla prima sessione di onboarding fino al release in produzione. Ogni fase ha gate obbligatori che impediscono di procedere senza soddisfare i prerequisiti.</p>
+
+  <div class="flow-track">
+    <div class="flow-step">
+      <div class="flow-step-num">01</div>
+      <div class="flow-step-name">Init</div>
+      <div class="flow-step-count">3 skills</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">02</div>
+      <div class="flow-step-name">Design</div>
+      <div class="flow-step-count">3 skills · HARD-GATE</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">03</div>
+      <div class="flow-step-name">Branching</div>
+      <div class="flow-step-count">4 skills</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">04</div>
+      <div class="flow-step-name">Implementazione</div>
+      <div class="flow-step-count">8 skills</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">05</div>
+      <div class="flow-step-name">Testing</div>
+      <div class="flow-step-count">3 skills</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">06</div>
+      <div class="flow-step-name">QA Gate</div>
+      <div class="flow-step-count">2 skills</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">07</div>
+      <div class="flow-step-name">Release</div>
+      <div class="flow-step-count">1 skill</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASES -->
+<section id="phases">
+  <div class="section-label">Fasi SDLC dettagliate</div>
+  <h2 class="section-headline">Ogni fase<br>è un sistema.</h2>
+  <p class="section-body">Ogni fase del ciclo di vita software è presidiata da skill dedicate, ognuna con i propri gate, Iron Law e pattern di esecuzione.</p>
+
+  <div class="phases-grid">
+    <!-- FASE 1 -->
+    <div class="phase-card">
+      <div class="phase-number">Fase 01 · Init</div>
+      <div class="phase-name">Inizializzazione</div>
+      <div class="phase-subtitle">Auto-detection · Onboarding · Mapping</div>
+      <p class="phase-desc">
+        Il Dev Forge si auto-configura all'avvio di ogni sessione: rileva factory, stack e regole del progetto, genera la navigation guide per i nuovi developer e produce una mappa permanente del codebase. Il processo di mapping usa Claude Opus come orchestratore e subagent Sonnet per la lettura parallela dei file, ottimizzando il consumo di token.
+      </p>
+      <ul class="skill-list">
+        <li class="skill-tag">siae-onboarding</li>
+        <li class="skill-tag">siae-codebase-map</li>
+        <li class="skill-tag">siae-git-worktrees</li>
+        <li class="skill-tag">siae-microservices-map</li>
+        <li class="skill-tag">siae-service-logic-map</li>
+      </ul>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase-card">
+      <div class="phase-number">Fase 02 · Design · HARD-GATE</div>
+      <div class="phase-name">Design & Architettura</div>
+      <div class="phase-subtitle">Brainstorming · Planning · C4 Architecture</div>
+      <p class="phase-desc">
+        Il gate più critico del ciclo. siae-brainstorming inferisce stack, pattern e framework direttamente dal codebase con livello di confidenza dichiarato (HIGH/MEDIUM/LOW), propone 2-3 approcci con story point duali (umano vs AI-augmented) e blocca qualsiasi implementazione finché il design non è approvato e persistito in docs/plans/. L'architettura usa obbligatoriamente il modello C4 ai livelli 1-2.
+      </p>
+      <ul class="skill-list">
+        <li class="skill-tag rigid">siae-brainstorming ★ HARD-GATE</li>
+        <li class="skill-tag rigid">siae-writing-plans</li>
+        <li class="skill-tag">siae-architecture</li>
+      </ul>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase-card">
+      <div class="phase-number">Fase 03 · Branching</div>
+      <div class="phase-name">Git & Branching</div>
+      <div class="phase-subtitle">Workflow · Review · Merge Strategy</div>
+      <p class="phase-desc">
+        Il flusso unidirezionale SIAE è inviolabile: feature/{JIRA-ID} → sviluppo → collaudo → certificazione → main. I tag semantici sono gli unici trigger del CD. La checklist pre-PR di siae-finishing-branch garantisce branch puliti, test green, diff senza segreti hardcoded e storia commit in formato convenzionale prima di ogni apertura PR.
+      </p>
+      <ul class="skill-list">
+        <li class="skill-tag rigid">siae-git-workflow ★ HARD-GATE</li>
+        <li class="skill-tag rigid">siae-finishing-branch</li>
+        <li class="skill-tag">siae-requesting-review</li>
+        <li class="skill-tag">siae-receiving-review</li>
+      </ul>
+    </div>
+
+    <!-- FASE 4 -->
+    <div class="phase-card">
+      <div class="phase-number">Fase 04 · Implementazione</div>
+      <div class="phase-name">Codice & Standard</div>
+      <div class="phase-subtitle">TDD · Code Standards · Security · IaC · Frontend</div>
+      <p class="phase-desc">
+        Il cuore operativo del forge. siae-tdd impone RED-GREEN-REFACTOR su ogni singolo task. L'architettura "Distrust" di siae-subagent-development usa un Spec-Reviewer istruito all'istinto di diffidenza — "finito sospettosamente in fretta" — per intercettare scope creep e omissioni. Code standards coprono Java, TypeScript, Python e HCL con naming convention e logging strutturato uniformi.
+      </p>
+      <ul class="skill-list">
+        <li class="skill-tag rigid">siae-tdd ★ Iron Law</li>
+        <li class="skill-tag rigid">siae-subagent-development</li>
+        <li class="skill-tag rigid">siae-executing-plans</li>
+        <li class="skill-tag">siae-code-standards</li>
+        <li class="skill-tag">siae-security</li>
+        <li class="skill-tag">siae-iac</li>
+        <li class="skill-tag">siae-data-engineering</li>
+        <li class="skill-tag">siae-frontend</li>
+        <li class="skill-tag">siae-finops</li>
+        <li class="skill-tag">siae-parallel-agents</li>
+      </ul>
+    </div>
+
+    <!-- FASE 5 -->
+    <div class="phase-card">
+      <div class="phase-number">Fase 05 · Testing</div>
+      <div class="phase-name">QA & Automazione</div>
+      <div class="phase-subtitle">Test Case · E2E · Xray · ROI System</div>
+      <p class="phase-desc">
+        siae-qa genera test case dai requisiti con export diretto su Xray (JIRA). siae-automation calcola il ROI di ogni TC da automatizzare: NRT +3, happy path +2, ≤5 step +2, >10 step -1. Il sistema degrada gracefully su 3 tier: MCP Atlassian → REST API → CSV manuale. Output: spec Cypress, Test Execution su Xray, screenshot su fail.
+      </p>
+      <ul class="skill-list">
+        <li class="skill-tag">siae-qa</li>
+        <li class="skill-tag rigid">siae-automation</li>
+        <li class="skill-tag rigid">siae-verification ★ Cross-cutting</li>
+      </ul>
+    </div>
+
+    <!-- FASE 6 -->
+    <div class="phase-card">
+      <div class="phase-number">Fase 06 · QA Gate</div>
+      <div class="phase-name">Debugging & Root Cause</div>
+      <div class="phase-subtitle">Investigation · Hypothesis · Regression</div>
+      <p class="phase-desc">
+        siae-debugging impone una root cause investigation obbligatoria in 4 fasi: indagine, pattern analysis, hypothesis testing (una variabile alla volta) e implementazione con test di regressione TDD. La Regola dei 3 è inflessibile: se 3 fix consecutivi falliscono, il problema viene escalato come architetturale — nessun tentativo di brute-force.
+      </p>
+      <ul class="skill-list">
+        <li class="skill-tag rigid">siae-debugging ★ HARD-GATE</li>
+        <li class="skill-tag rigid">siae-verification</li>
+      </ul>
+    </div>
+
+    <!-- FASE 7 -->
+    <div class="phase-card">
+      <div class="phase-number">Fase 07 · Release</div>
+      <div class="phase-name">Documentazione</div>
+      <div class="phase-subtitle">HLD · LLD · OpenAPI · Confluence</div>
+      <p class="phase-desc">
+        siae-documentation produce HLD con C4 Level 1-2 e diagrammi Mermaid, LLD con data model e sequence diagram, API doc in formato OpenAPI 3.x. Quando MCP Atlassian è disponibile, la pubblicazione su Confluence è automatica — gate 🔴 ALTO che richiede pre-flight esplicito prima della pubblicazione.
+      </p>
+      <ul class="skill-list">
+        <li class="skill-tag">siae-documentation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS TABLE -->
+<section id="skills">
+  <div class="skills-intro-grid">
+    <div>
+      <div class="section-label">Catalogo Skills</div>
+      <h2 class="section-headline">30<br>Skills.<br>Zero<br>Corner<br>Cuts.</h2>
+    </div>
+    <div>
+      <p class="section-body" style="margin-bottom:1.5rem;">
+        Ogni skill è classificata come <strong>Rigid</strong> (comportamento fisso, non negoziabile) o <strong>Flexible</strong> (adattabile al contesto). Le skill Rigid con HARD-GATE bloccano il flusso finché i prerequisiti non sono soddisfatti.
+      </p>
+      <p class="section-body">
+        Il catalogo è generato dinamicamente all'avvio di ogni sessione dall'hook session-start, che scansiona tutti i file SKILL.md e produce un indice consultabile in real-time.
+      </p>
+    </div>
+  </div>
+
+  <table class="skills-table">
+    <thead>
+      <tr>
+        <th>Skill</th>
+        <th>Fase</th>
+        <th>Tipo</th>
+        <th>Descrizione</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="skill-name">siae-onboarding</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Init</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Auto-rileva factory, stack e regole progetto. Genera checklist di navigazione per nuovi developer.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-codebase-map</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Init</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Genera CODEBASE_MAP.md con Mermaid, moduli, data flow, gotcha. Opus orchestra, Sonnet legge in parallelo.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-git-worktrees</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Init</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Crea worktree git isolati in .worktrees/ prima di ogni implementazione, per sviluppo parallelo senza conflitti.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-brainstorming</span><span class="badge badge-gate">HARD-GATE</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Design</td>
+        <td><span class="badge badge-rigid">Rigid</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Guardiano d'ingresso. Smart Intake con confidence HIGH/MEDIUM/LOW. 6 step obbligatori. Blocca implementazione senza design approvato.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-writing-plans</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Design</td>
+        <td><span class="badge badge-rigid">Rigid</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Converte design approvato in piano bite-sized. Task [PENDING]/[DONE]/[BLOCKED], TDD cycle embedded, expected output per ogni comando.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-architecture</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Design</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">C4 model L1-L2 obbligatori. Valida i 5 pattern approvati SIAE. Produce ADR e mappe servizi AWS.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-git-workflow</span><span class="badge badge-gate">HARD-GATE</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Branching</td>
+        <td><span class="badge badge-rigid">Rigid</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Governance completa branching. Flusso unidirezionale, tag come trigger CD, conventional commits, minimo 1 reviewer.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-finishing-branch</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Branching</td>
+        <td><span class="badge badge-rigid">Rigid</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Checklist pre-PR 6 step: branch status, test green, diff review, history check, plan completion, apertura PR.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-tdd</span><span class="badge badge-gate">HARD-GATE</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Implementazione</td>
+        <td><span class="badge badge-rigid">Rigid</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">RED-GREEN-REFACTOR sempre. Auto-detection framework per stack. Iron Law: nessun codice senza test fallente prima.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-subagent-development</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Implementazione</td>
+        <td><span class="badge badge-rigid">Rigid</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Distrust Architecture: Orchestratore → Implementer → Spec-Reviewer (diffidente) → Code-Quality-Reviewer → Verification.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-code-standards</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Implementazione</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Naming e struttura per Java, TypeScript, Python, HCL. JSON logging, Correlation ID, no PII nei log.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-security</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Implementazione</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">OWASP A01-A10 + AWS specifico. IAM least-privilege, Cognito JWT, KMS, Secrets Manager. PII SIAE: autori, IBAN, ISWC/ISRC.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-data-engineering</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Implementazione</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Medallion architecture (Bronze/Silver/Gold). 12 vincoli V1-V12. Step Functions, EventBridge dual bus, Iceberg MERGE UPSERT.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-iac</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Implementazione</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Terraform + Terragrunt, S3 backend + DynamoDB locking, OIDC per GitHub Actions. Template VPC, RDS, DynamoDB, Cognito.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-frontend</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Implementazione</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Vue.js 3 Composition API, Pinia, PrimeVue, Firebase Remote Config, Cognito auth. Deploy S3+CloudFront.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-finops</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Implementazione</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">4 subagent paralleli: Cost Overview, Idle Resources, Tag Compliance, Optimization. Anti-hallucination Law: solo dati reali da CLI.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-verification</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Cross-cutting</td>
+        <td><span class="badge badge-rigid">Rigid</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">5 step cross-cutting: Identifica, Esegui, Leggi, Verifica, Dichiara. Nessun "fatto" senza tutti i check superati.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-debugging</span><span class="badge badge-gate">HARD-GATE</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">QA Gate</td>
+        <td><span class="badge badge-rigid">Rigid</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">Root cause investigation obbligatoria. Regola dei 3: 3 fix falliti = escalation architetturale. Una variabile per iterazione.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-automation</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Testing</td>
+        <td><span class="badge badge-rigid">Rigid</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">ROI system per prioritizzazione TC. Cypress (web), Appium+BrowserStack (mobile). Sincronizzazione Xray automatica.</td>
+      </tr>
+      <tr>
+        <td><span class="skill-name">siae-documentation</span></td>
+        <td style="color:var(--text-muted);font-size:0.78rem;">Release</td>
+        <td><span class="badge badge-flexible">Flexible</span></td>
+        <td style="color:var(--text-muted);font-size:0.8rem;">HLD C4 L1-L2, LLD con sequence diagram, OpenAPI 3.x. Pubblicazione Confluence via MCP (gate 🔴 ALTO).</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- AGENTS -->
+<section id="agents">
+  <div class="section-label">Agenti Specializzati</div>
+  <h2 class="section-headline">3 Agenti.<br>Audit permanente.</h2>
+  <p class="section-body">Tre agenti autonomi presidiano la qualità del codice in modo indipendente dal developer che lo ha scritto, garantendo una revisione sistematica su 6 assi.</p>
+
+  <div class="agents-grid">
+    <!-- CODE REVIEWER -->
+    <div class="agent-card">
+      <div class="agent-icon">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="agent-name">Code Reviewer</div>
+      <div class="agent-tagline">6-Point Quality Gate</div>
+      <p class="agent-desc">Esegue una review strutturata in 6 punti per ogni contribuzione di codice, producendo finding categorizzati per severità (Critical / Major / Minor).</p>
+      <ul class="agent-points">
+        <li>Standards Conformance — invoca siae-code-standards</li>
+        <li>Test Coverage — analisi coverage con soglia ≥70%</li>
+        <li>Security — checklist OWASP completa A01-A10</li>
+        <li>Architecture — pattern approvati SIAE</li>
+        <li>Documentation — HLD/LLD allineati al codice</li>
+        <li>Maintainability — Single Responsibility, lunghezza metodi</li>
+      </ul>
+    </div>
+
+    <!-- SPEC REVIEWER -->
+    <div class="agent-card">
+      <div class="agent-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div class="agent-name">Spec Reviewer</div>
+      <div class="agent-tagline">Distrust Pattern · Traceability Matrix</div>
+      <p class="agent-desc">Verifica la conformità dell'implementazione rispetto al design doc approvato, operando con un bias sistematico di diffidenza nei confronti dell'implementer.</p>
+      <ul class="agent-points">
+        <li>Estrae tutti i requisiti funzionali e non-funzionali dal design doc</li>
+        <li>Per ogni requisito: verifica implementazione e copertura test</li>
+        <li>Intercetta scope creep (aggiunta non richiesta) e YAGNI violation</li>
+        <li>Produce matrice di tracciabilità requisiti con verdetto PASS/FAIL</li>
+      </ul>
+    </div>
+
+    <!-- DOC GENERATOR -->
+    <div class="agent-card">
+      <div class="agent-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <div class="agent-name">Doc Generator</div>
+      <div class="agent-tagline">HLD · LLD · OpenAPI · Confluence</div>
+      <p class="agent-desc">Genera automaticamente la documentazione tecnica completa dall'analisi del codice e del design doc, sincronizzando su Confluence quando MCP è disponibile.</p>
+      <ul class="agent-points">
+        <li>HLD: C4 Level 1-2, diagrammi Mermaid, mappe servizi AWS</li>
+        <li>LLD: data model, sequence diagram, error handling flows</li>
+        <li>API: spec OpenAPI 3.x da codice + commenti</li>
+        <li>Pubblicazione Confluence automatica (gate 🔴 ALTO pre-flight)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RISK SYSTEM -->
+<section id="risk">
+  <div class="section-label">Design System Operativo</div>
+  <h2 class="section-headline">4 Livelli<br>di rischio.<br>Nessuna<br>ambiguità.</h2>
+  <p style="font-size:0.95rem;line-height:1.7;color:#888;max-width:600px;margin-bottom:0;">
+    Ogni azione nel Dev Forge è classificata in uno dei 4 livelli di rischio. Il livello determina se è necessario un pre-flight check, una conferma esplicita o se l'azione può essere eseguita liberamente.
+  </p>
+
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="risk-level">🟢</div>
+      <div class="risk-name safe">Sicuro</div>
+      <div class="risk-example">Analisi, suggerimenti, lettura file, brainstorming</div>
+      <div class="risk-meta">Reversibile? Sì</div>
+      <div class="risk-row">
+        <span class="risk-tag">No pre-flight</span>
+        <span class="risk-tag">Libero</span>
+      </div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-level">🟡</div>
+      <div class="risk-name medium">Medio</div>
+      <div class="risk-example">Creazione file, modifica codice, run test suite, linting</div>
+      <div class="risk-meta">Reversibile? Sì (rollback)</div>
+      <div class="risk-row">
+        <span class="risk-tag">Pre-flight</span>
+        <span class="risk-tag">Rollback OK</span>
+      </div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-level">🔴</div>
+      <div class="risk-name high">Alto</div>
+      <div class="risk-example">Push remoto, apertura PR, modifica POM, pubblicazione Confluence</div>
+      <div class="risk-meta">Reversibile? Difficile</div>
+      <div class="risk-row">
+        <span class="risk-tag">Pre-flight obbligatorio</span>
+        <span class="risk-tag">Conferma</span>
+      </div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-level">🚨</div>
+      <div class="risk-name critical">Critico</div>
+      <div class="risk-example">Deploy produzione, delete dati, secret release, forza push main</div>
+      <div class="risk-meta">Reversibile? No</div>
+      <div class="risk-row">
+        <span class="risk-tag">Pre-flight</span>
+        <span class="risk-tag">Conferma esplicita</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOOKS -->
+<section id="hooks">
+  <div class="section-label">Lifecycle Hooks</div>
+  <h2 class="section-headline">Automazione<br>ad ogni evento.</h2>
+  <p class="section-body">Gli hook di Claude Code si attivano automaticamente su eventi di sessione e git, iniettando contesto, reminder e gate di qualità senza richiedere invocazione manuale.</p>
+
+  <div class="hooks-grid">
+    <div class="hook-card">
+      <div class="hook-trigger">Trigger · Avvio sessione</div>
+      <div class="hook-name">session-start</div>
+      <p class="hook-desc">Si attiva automaticamente all'apertura di ogni sessione Claude Code. Prepara il contesto completo del Dev Forge in meno di un secondo.</p>
+      <ol class="hook-steps">
+        <li>Genera session ID univoco e timestamp</li>
+        <li>Auto-update check: confronta plugin.json con ultimo tag GitHub release</li>
+        <li>Scansiona tutti i SKILL.md, estrae frontmatter YAML e genera catalogo dinamico</li>
+        <li>Inietta banner DevForge + catalogo + meta-skill using-devforge in additionalContext</li>
+        <li>Rileva PR mergate nelle ultime 24h e logga eventi pr_merged</li>
+      </ol>
+    </div>
+    <div class="hook-card">
+      <div class="hook-trigger">Trigger · git commit via Bash tool</div>
+      <div class="hook-name">pre-commit</div>
+      <p class="hook-desc">Intercetta ogni operazione git commit con timeout 10 secondi. Inietta 5 quality gate come istruzioni obbligatorie nell'esecuzione Claude.</p>
+      <ol class="hook-steps">
+        <li>Verifica se siae-git-workflow è stato invocato in sessione — se no, reminder EXTREMELY_IMPORTANT</li>
+        <li>Secret scan 🚨 CRITICO: cerca pattern API key, token, password hardcoded</li>
+        <li>Naming convention check 🟡 MEDIO: branch name con JIRA ID, conventional commits</li>
+        <li>Test coverage gate 🟡 MEDIO: suite green obbligatoria</li>
+        <li>Su git checkout -b: verifica presenza design doc per JIRA ID estratto dal branch name</li>
+        <li>Ogni 20 chiamate Bash: re-inietta catalogo skill come reminder periodico</li>
+      </ol>
+    </div>
+    <div class="hook-card">
+      <div class="hook-trigger">Trigger · Invocazione Skill tool</div>
+      <div class="hook-name">post-skill</div>
+      <p class="hook-desc">Gestisce il ciclo di vita di ogni skill, tracciando durata e sequenza delle invocazioni per monitoring e audit trail persistente su filesystem.</p>
+      <ol class="hook-steps">
+        <li>Chiude la skill precedente (log skill_completed con durata in ms)</li>
+        <li>Apre la nuova skill (log skill_invoked con timestamp)</li>
+        <li>Persiste ogni evento su ~/.claude/devforge-activity.jsonl</li>
+      </ol>
+    </div>
+    <div class="hook-card" style="background:#f8f8f8;">
+      <div class="hook-trigger">Signal Phrase</div>
+      <div class="hook-name">Situazione Insolita al Circle K</div>
+      <p class="hook-desc" style="margin-bottom:1.5rem;">
+        Una signal phrase speciale integrata in siae-requesting-review e siae-receiving-review. Quando un developer si trova in una situazione di disagio interpersonale durante il ciclo di review — pressione non tecnica, comunicazione problematica — può includere questa frase nel messaggio al tech lead per segnalare la situazione senza doverla esplicitare direttamente.
+      </p>
+      <p style="font-size:0.75rem;color:var(--text-light);">Il sistema riconosce automaticamente la frase e escala la situazione al tech lead con il contesto appropriato.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<!-- STACK: 5 PATTERN APPROVATI -->
+<section id="stack">
+  <div class="section-label">Pattern Architetturali</div>
+  <h2 class="section-headline">5 Pattern<br>approvati SIAE.</h2>
+  <p class="section-body">Il Dev Forge valida il codice esclusivamente contro questi 5 pattern. Qualsiasi scelta tecnologica alternativa richiede la produzione di un ADR (Architecture Decision Record) approvato prima di iniziare l'implementazione.</p>
+
+  <div class="patterns-row">
+
+    <div class="pattern-card">
+      <div class="pattern-num">01</div>
+      <div class="pattern-domain">Backend · Microservizi</div>
+      <div class="pattern-name">Java<br>Spring Boot</div>
+      <div class="pattern-divider"></div>
+      <ul class="pattern-libs">
+        <li>Package <code style="font-size:0.68rem;background:rgba(0,0,0,0.06);padding:0.1em 0.3em;border-radius:2px;">it.siae.{domain}.{module}</code></li>
+        <li>Lombok + MapStruct</li>
+        <li>SLF4J JSON structured logging</li>
+        <li>Spring Boot parent POM</li>
+        <li>JUnit 5 per i test</li>
+      </ul>
+      <div class="pattern-adr">ADR richiesto per deviazioni</div>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-num">02</div>
+      <div class="pattern-domain">Serverless · Lambda</div>
+      <div class="pattern-name">TypeScript<br>AWS Lambda</div>
+      <div class="pattern-divider"></div>
+      <ul class="pattern-libs">
+        <li>Suffissi DAO / Service / Handler</li>
+        <li>esbuild per il bundle Lambda</li>
+        <li>Vite per il frontend</li>
+        <li>ESLint + Prettier obbligatori</li>
+        <li>Jest / Vitest per i test</li>
+      </ul>
+      <div class="pattern-adr">ADR richiesto per deviazioni</div>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-num">03</div>
+      <div class="pattern-domain">Data · Pipelines</div>
+      <div class="pattern-name">Python<br>AWS Glue</div>
+      <div class="pattern-divider"></div>
+      <ul class="pattern-libs">
+        <li>PySpark obbligatorio (no pandas)</li>
+        <li>Python 3.10+ minimo</li>
+        <li>snake_case moduli, PascalCase classi</li>
+        <li>pytest per i test</li>
+        <li>Medallion Bronze / Silver / Gold</li>
+      </ul>
+      <div class="pattern-adr">ADR richiesto per deviazioni</div>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-num">04</div>
+      <div class="pattern-domain">Infrastructure as Code</div>
+      <div class="pattern-name">Terraform<br>+ Terragrunt</div>
+      <div class="pattern-divider"></div>
+      <ul class="pattern-libs">
+        <li>Struttura live / modules mirror</li>
+        <li>S3 backend + DynamoDB locking</li>
+        <li>OIDC per GitHub Actions (no key)</li>
+        <li>snake_case risorse HCL</li>
+        <li>Terratest per i test</li>
+      </ul>
+      <div class="pattern-adr">ADR richiesto per deviazioni</div>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-num">05</div>
+      <div class="pattern-domain">Frontend · SPA</div>
+      <div class="pattern-name">Vue.js 3<br>Composition API</div>
+      <div class="pattern-divider"></div>
+      <ul class="pattern-libs">
+        <li>Pinia per lo stato globale</li>
+        <li>PrimeVue come UI library</li>
+        <li>Firebase Remote Config (feature flags)</li>
+        <li>Amazon Cognito auth</li>
+        <li>vitest + @testing-library/vue</li>
+      </ul>
+      <div class="pattern-adr">ADR richiesto per deviazioni</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ECOSYSTEM: strumenti di supporto -->
+<section id="ecosystem">
+  <div class="section-label">Ecosistema Strumenti</div>
+  <h2 class="section-headline">Tools &amp;<br>Integrazioni.</h2>
+  <p class="section-body">L'ecosistema di strumenti che orbita attorno ai 5 pattern: testing, qualità, sicurezza, data e CI/CD. Ogni tool ha un ruolo preciso nel ciclo di vita e non è intercambiabile.</p>
+
+  <div class="ecosystem-cols">
+
+    <div class="eco-group">
+      <div class="eco-group-header">Testing &amp; QA</div>
+      <div class="eco-item">
+        <div class="eco-item-name">Cypress</div>
+        <div class="eco-item-detail">E2E automation per applicazioni web. Genera spec .cy.js strutturate, sincronizza risultati su Xray e salva screenshot automatici in caso di failure.</div>
+        <span class="eco-item-tag">Web · E2E</span>
+      </div>
+      <div class="eco-item">
+        <div class="eco-item-name">Appium + BrowserStack</div>
+        <div class="eco-item-detail">Automazione mobile cross-device. Integrazione diretta con Xray per il tracking dei test case e screenshot su ogni fail.</div>
+        <span class="eco-item-tag">Mobile · Cross-device</span>
+      </div>
+      <div class="eco-item">
+        <div class="eco-item-name">Jira + Xray</div>
+        <div class="eco-item-detail">Test case management centralizzato. Import automatico da siae-qa, TC list approvata dal developer prima di ogni automazione. 3 tier di fallback: MCP → REST → CSV.</div>
+        <span class="eco-item-tag">Test Management</span>
+      </div>
+    </div>
+
+    <div class="eco-group">
+      <div class="eco-group-header">Sicurezza &amp; Auth</div>
+      <div class="eco-item">
+        <div class="eco-item-name">Amazon Cognito</div>
+        <div class="eco-item-detail">JWT verify obbligatorio su ogni endpoint. OIDC per GitHub Actions (nessuna access key statica). Integrazione nativa con API Gateway.</div>
+        <span class="eco-item-tag">Auth · JWT</span>
+      </div>
+      <div class="eco-item">
+        <div class="eco-item-name">AWS Secrets Manager</div>
+        <div class="eco-item-detail">Segreti mai hardcoded nel codice. Il pre-commit hook esegue un secret scan 🚨 CRITICO su ogni commit. KMS per dati a riposo.</div>
+        <span class="eco-item-tag">Secret Management</span>
+      </div>
+      <div class="eco-item">
+        <div class="eco-item-name">IAM Least Privilege</div>
+        <div class="eco-item-detail">Policy mai con */*. S3 Block Public Access abilitato. VPC ove richiesto. OWASP A01-A10 verificato da siae-security su ogni PR.</div>
+        <span class="eco-item-tag">Security · OWASP</span>
+      </div>
+    </div>
+
+    <div class="eco-group">
+      <div class="eco-group-header">Data &amp; Streaming</div>
+      <div class="eco-item">
+        <div class="eco-item-name">Apache Iceberg</div>
+        <div class="eco-item-detail">Layer Silver del Medallion. MERGE UPSERT con dedup su PK + commit_time, soft delete, gestione schema evolution. Catalogo via AWS Glue.</div>
+        <span class="eco-item-tag">Data Lake · Silver</span>
+      </div>
+      <div class="eco-item">
+        <div class="eco-item-name">AWS Step Functions</div>
+        <div class="eco-item-detail">Orchestrazione pipeline Glue. Stato Map per parallelismo, error handling per-branch, Lambda delta-window manager per finestre temporali.</div>
+        <span class="eco-item-tag">Orchestration</span>
+      </div>
+      <div class="eco-item">
+        <div class="eco-item-name">EventBridge Dual Bus</div>
+        <div class="eco-item-detail">Bus separati per domini distinti: <strong>datalake_events</strong> per i successi, <strong>dataplatform_errors</strong> per i fallimenti. Nessun mixing di eventi.</div>
+        <span class="eco-item-tag">Event-Driven</span>
+      </div>
+    </div>
+
+    <div class="eco-group">
+      <div class="eco-group-header">CI/CD &amp; Monitoring</div>
+      <div class="eco-item">
+        <div class="eco-item-name">GitHub Actions + OIDC</div>
+        <div class="eco-item-detail">Nessuna access key statica in CI. OIDC assume role direttamente. Tag semantici come unici trigger di deploy: COLLAUDO-*, CERTIFICAZIONE-*, PRODUZIONE-*.</div>
+        <span class="eco-item-tag">CI/CD · OIDC</span>
+      </div>
+      <div class="eco-item">
+        <div class="eco-item-name">AWS FinOps Stack</div>
+        <div class="eco-item-detail">4 subagent paralleli: Cost Overview, Idle Resources, Tag Compliance, Optimization. Iron Law: solo dati reali da AWS CLI, mai valori inventati.</div>
+        <span class="eco-item-tag">FinOps · Cost Gov.</span>
+      </div>
+      <div class="eco-item">
+        <div class="eco-item-name">Confluence (MCP)</div>
+        <div class="eco-item-detail">Pubblicazione automatica di HLD/LLD/API doc quando MCP Atlassian è disponibile. Gate 🔴 ALTO con pre-flight obbligatorio prima della pubblicazione.</div>
+        <span class="eco-item-tag">Documentation</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      SIAE<br>Dev Forge
+      <small>Engineering Intelligence for SIAE</small>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="footer-col-title">Fasi</div>
+        <a href="#phases">Init & Setup</a>
+        <a href="#phases">Design</a>
+        <a href="#phases">Branching</a>
+        <a href="#phases">Implementazione</a>
+        <a href="#phases">Testing</a>
+        <a href="#phases">Release</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Componenti</div>
+        <a href="#skills">30 Skills</a>
+        <a href="#agents">3 Agents</a>
+        <a href="#hooks">Lifecycle Hooks</a>
+        <a href="#risk">Risk System</a>
+        <a href="#stack">Stack Approvato</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Iron Laws</div>
+        <span>No Design, No Code</span>
+        <span>Red Before Green</span>
+        <span>No Tag, No Deploy</span>
+        <span>No Feature Branch Directs</span>
+        <span>Verify Before Declare</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SIAE — Società Italiana degli Autori ed Editori. Dev Forge è uno strumento interno di engineering.</p>
+    <p>30 Skills · 3 Agents · 7 Fasi · 4 Risk Levels</p>
+  </div>
+</footer>
+
+<script>
+  // Smooth highlight on nav scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.style.color = link.getAttribute('href') === '#' + entry.target.id
+            ? 'var(--text)'
+            : '';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Scroll indicator on hero
+  const heroScroll = document.querySelector('.hero-scroll span');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100 && heroScroll) {
+      heroScroll.style.opacity = '0';
+    } else if (heroScroll) {
+      heroScroll.style.opacity = '1';
+    }
+  });
+</script>
+</body>
+</html>
